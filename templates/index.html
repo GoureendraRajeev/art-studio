@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Studio - Text-to-Image Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Configuration -->
+        <aside class="sidebar">
+            <h1 class="logo">✨ Art Studio</h1>
+            
+            <div class="control-group">
+                <label>Style Preset</label>
+                <div class="style-grid" id="styleSelector">
+                    <button class="style-btn active" data-style="Photo">Photo</button>
+                    <button class="style-btn" data-style="Oil Paint">Oil Paint</button>
+                    <button class="style-btn" data-style="Watercolor">Watercolor</button>
+                    <button class="style-btn" data-style="Concept Art">Concept Art</button>
+                    <button class="style-btn" data-style="Anime">Anime</button>
+                    <button class="style-btn" data-style="Sketch">Sketch</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Aspect Ratio</label>
+                <select id="aspectRatio">
+                    <option value="1:1">1:1 (Square)</option>
+                    <option value="16:9">16:9 (Landscape)</option>
+                    <option value="9:16">9:16 (Portrait)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Quality Tier</label>
+                <select id="quality">
+                    <option value="Standard">Standard</option>
+                    <option value="HD">HD</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Image Count</label>
+                <select id="imageCount">
+                    <option value="1">1 Image</option>
+                    <option value="2">2 Images</option>
+                    <option value="4">4 Images</option>
+                </select>
+            </div>
+
+            <details class="advanced-options">
+                <summary>Advanced Options</summary>
+                <div class="advanced-content">
+                    <div class="control-group">
+                        <label>Negative Prompt</label>
+                        <textarea id="negativePrompt" placeholder="What to exclude..."></textarea>
+                    </div>
+                    <div class="control-group">
+                        <label>Seed</label>
+                        <div class="seed-input-wrapper">
+                            <input type="number" id="seed" placeholder="Random">
+                            <button id="randomizeBtn" title="Randomize">🎲</button>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <div class="prompt-area">
+                <textarea id="promptInput" placeholder="Describe the image you want to generate... (Press ⌘/Ctrl + Enter to generate)"></textarea>
+                <button id="generateBtn" class="generate-btn">Generate</button>
+            </div>
+
+            <div class="progress-bar-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <div class="gallery-container">
+                <div class="gallery-grid" id="gallery">
+                    <!-- Images or Skeleton Loaders will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
